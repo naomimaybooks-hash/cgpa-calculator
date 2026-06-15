@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nigeria CGPA Calculator – Calculate your CGPA by year and semester, predict degree class, and plan your academic future. Free tool by Praise Boluwaji.">
+<title>Nigeria CGPA Calculator – Academic Performance Toolkit</title>
+<!--
+  ================================================================
+  Nigeria CGPA Calculator – Academic Performance Toolkit
+  © 2025 Praise Boluwaji. All rights reserved.
+  Created by Praise Boluwaji | mycgpacalc@gmail.com
+  Unauthorized copying, redistribution, or resale of this work,
+  via any medium, is strictly prohibited without written permission.
+  ================================================================
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap');
+
+  :root {
+    --blue: #1a6ef5;
+    --blue-light: #e8f0fe;
+    --green: #0fa958;
+    --green-light: #e6f7ef;
+    --text: #1a1a2e;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --card: #ffffff;
+    --red: #e53e3e;
+    --yellow: #f6ad55;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(26,110,245,0.08);
+  }
+  body.dark {
+    --text: #e2e8f0; --text-muted: #94a3b8; --border: #2d3748;
+    --bg: #0f172a; --white: #1e293b; --card: #1e293b;
+    --blue-light: #1e3a5f; --green-light: #0d2b1e;
+    --shadow: 0 2px 16px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; transition: background 0.2s, color 0.2s; }
+
+  /* NAV */
+  nav { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; height: 58px; justify-content: space-between; gap: 8px; }
+  .nav-logo { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--blue); white-space: nowrap; cursor: pointer; }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; align-items: center; }
+  .nav-links button { background: none; border: none; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); cursor: pointer; padding: 6px 9px; border-radius: 8px; transition: all 0.15s; }
+  .nav-links button:hover, .nav-links button.active { background: var(--blue-light); color: var(--blue); }
+  .nav-right { display: flex; gap: 8px; align-items: center; }
+  .dark-toggle { background: var(--blue-light); border: none; border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem; color: var(--blue); display: flex; align-items: center; justify-content: center; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { background: linear-gradient(135deg, var(--blue) 0%, #1254c4 100%); color: white; padding: 44px 16px 32px; text-align: center; }
+  .hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 5vw, 2.3rem); font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+  .hero p { font-size: 0.95rem; opacity: 0.88; max-width: 520px; margin: 0 auto 16px; }
+  .hero-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 4px 12px; font-size: 0.76rem; font-weight: 500; }
+
+  /* AD */
+  .ad-space { background: var(--border); border: 1px dashed var(--text-muted); border-radius: var(--radius); text-align: center; padding: 14px; margin: 14px auto; max-width: 728px; font-size: 0.74rem; color: var(--text-muted); font-style: italic; }
+
+  /* CONTAINERS */
+  .container { max-width: 820px; margin: 0 auto; padding: 22px 16px 60px; }
+  .container-wide { max-width: 1000px; margin: 0 auto; padding: 22px 16px 60px; }
+
+  /* CARDS */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow); }
+  .card h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+
+  /* TOGGLE */
+  .toggle-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .toggle-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+  .toggle-btn { display: flex; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .toggle-btn button { border: none; background: none; padding: 7px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--text-muted); font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .toggle-btn button.on { background: var(--blue); color: white; border-radius: 6px; }
+
+  /* YEAR/SEMESTER SELECTOR */
+  .semester-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center; }
+  .semester-nav select { width: auto; padding: 8px 12px; }
+  .sem-tabs { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .sem-tabs button { border: none; background: none; padding: 8px 18px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text-muted); font-family: 'Inter', sans-serif; transition: all 0.15s; }
+  .sem-tabs button.on { background: var(--green); color: white; }
+  .sem-label { font-size: 0.9rem; font-weight: 700; color: var(--blue); background: var(--blue-light); border-radius: 8px; padding: 7px 14px; white-space: nowrap; }
+
+  /* TABLE */
+  .course-table { width: 100%; border-collapse: collapse; }
+  .course-table th { font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); padding: 8px 6px; text-align: left; border-bottom: 2px solid var(--border); }
+  .course-table td { padding: 5px 4px; vertical-align: middle; }
+  .course-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+
+  input[type="text"], input[type="number"], select { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.86rem; background: var(--bg); color: var(--text); transition: border 0.15s; -webkit-appearance: none; appearance: none; }
+  input:focus, select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,110,245,0.12); }
+
+  /* BUTTONS */
+  .btn { display: inline-flex; align-items: center; gap: 5px; padding: 9px 18px; border: none; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: #1254c4; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-green:hover { background: #0a8f4a; }
+  .btn-outline { background: none; border: 1.5px solid var(--border); color: var(--text-muted); }
+  .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+  .btn-danger { background: none; border: 1.5px solid #fed7d7; color: var(--red); }
+  .btn-danger:hover { background: #fff5f5; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  /* RESULTS */
+  .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 14px; }
+  .result-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 10px; text-align: center; }
+  .result-item .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
+  .result-item .value { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+  .class-box { margin-top: 14px; border-radius: var(--radius); padding: 16px; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.1rem; text-align: center; }
+  .class-first { background: #fff8e1; color: #b7791f; border: 2px solid #f6d860; }
+  .class-upper { background: #e6f7ef; color: #0a6e3a; border: 2px solid #68d391; }
+  .class-lower { background: #e8f0fe; color: #1a56c4; border: 2px solid #90c2ff; }
+  .class-third { background: #fff5e6; color: #c05621; border: 2px solid #f6ad55; }
+  .class-pass  { background: #f7f7f7; color: #555; border: 2px solid #ccc; }
+  .class-fail  { background: #fff5f5; color: var(--red); border: 2px solid #fc8181; }
+
+  /* YEAR SUMMARY */
+  .summary-section { margin-top: 10px; }
+  .summary-section h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .sem-summary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .sem-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+  .sem-card .sc-label { font-size: 0.72rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+  .sem-card .sc-val { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--blue); }
+  .sem-card .sc-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .sem-card.highlight { border-color: var(--green); background: var(--green-light); }
+  .sem-card.highlight .sc-val { color: var(--green); }
+
+  /* PLANNER */
+  .planner-form { display: grid; gap: 12px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .planner-result { margin-top: 18px; border-radius: var(--radius); padding: 18px; text-align: center; display: none; }
+  .planner-result.show { display: block; }
+  .planner-result.ok { background: var(--green-light); border: 2px solid var(--green); }
+  .planner-result.warn { background: #fff5f5; border: 2px solid var(--red); }
+  .planner-result .big { font-family: 'Poppins', sans-serif; font-size: 1.8rem; font-weight: 800; }
+  .planner-result.ok .big { color: var(--green); }
+  .planner-result.warn .big { color: var(--red); }
+  .planner-result p { margin-top: 7px; font-size: 0.86rem; color: var(--text-muted); }
+
+  /* PROSE */
+  .prose h2 { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 700; margin: 26px 0 10px; color: var(--text); }
+  .prose h3 { font-size: 0.95rem; font-weight: 700; margin: 16px 0 6px; color: var(--blue); }
+  .prose p, .prose li { font-size: 0.9rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 8px; }
+  .prose ul { padding-left: 18px; }
+  .prose strong { color: var(--text); }
+
+  /* CLASS TABLE */
+  .class-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  .class-table th { background: var(--blue); color: white; padding: 9px 12px; font-size: 0.8rem; text-align: left; }
+  .class-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+  .class-table tr:hover td { background: var(--blue-light); }
+
+  /* FAQ */
+  .faq-item { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; overflow: hidden; }
+  .faq-q { padding: 13px 15px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--card); color: var(--text); user-select: none; }
+  .faq-q:hover { background: var(--blue-light); color: var(--blue); }
+  .faq-a { display: none; padding: 11px 15px; background: var(--bg); font-size: 0.86rem; line-height: 1.7; color: var(--text-muted); border-top: 1px solid var(--border); }
+  .faq-a.open { display: block; }
+
+  /* TIPS */
+  .tip-grid { display: grid; gap: 12px; margin-top: 12px; }
+  .tip-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--blue); border-radius: 10px; padding: 14px; }
+  .tip-card.green { border-left-color: var(--green); }
+  .tip-card.yellow { border-left-color: var(--yellow); }
+  .tip-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+  .tip-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* FORMULA */
+  .formula-box { background: var(--blue-light); border: 2px solid var(--blue); border-radius: var(--radius); padding: 15px 18px; margin: 12px 0; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--blue); text-align: center; }
+
+  /* STEPS */
+  .step { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: var(--blue); color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+  .step-body { flex: 1; }
+  .step-body h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
+  .step-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* NOTE */
+  .note { background: var(--blue-light); border-radius: 8px; padding: 10px 13px; font-size: 0.8rem; color: var(--blue); margin-top: 10px; display: flex; gap: 7px; align-items: flex-start; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 26px 16px; margin-top: 20px; }
+  .footer-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .footer-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .footer-links button { background: none; border: none; cursor: pointer; font-size: 0.78rem; color: var(--text-muted); font-family: 'Inter', sans-serif; padding: 3px; }
+  .footer-links button:hover { color: var(--blue); }
+  .footer-copy { font-size: 0.73rem; color: var(--text-muted); line-height: 1.6; }
+  .copyright-badge { display: inline-block; margin-top: 6px; background: var(--blue-light); color: var(--blue); border-radius: 20px; padding: 3px 12px; font-size: 0.72rem; font-weight: 700; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--card); border-radius: var(--radius); padding: 26px; max-width: 440px; width: 100%; position: relative; }
+  .modal h2 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+  .modal p { font-size: 0.86rem; line-height: 1.7; color: var(--text-muted); margin-bottom: 8px; }
+  .modal-close { position: absolute; top: 13px; right: 13px; background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); }
+
+  /* PRINT */
+  @media print {
+    nav, footer, .btn-row, .ad-space, .dark-toggle, .semester-nav { display: none !important; }
+    .page { display: block !important; }
+    body { background: white; color: black; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links button { font-size: 0.72rem; padding: 5px 6px; }
+    .result-item .value { font-size: 1.3rem; }
+    .course-table th:first-child, .course-table td:first-child { display: none; }
+    .sem-summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('calculator')">CGPA<span>NG</span></div>
+    <div class="nav-links">
+      <button onclick="showPage('calculator')" id="nav-calculator" class="active">Calculator</button>
+      <button onclick="showPage('planner')" id="nav-planner">Planner</button>
+      <button onclick="showPage('classification')" id="nav-classification">Classes</button>
+      <button onclick="showPage('howto')" id="nav-howto">How To</button>
+      <button onclick="showPage('improve')" id="nav-improve">Improve</button>
+    </div>
+    <div class="nav-right">
+      <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== PAGE: CALCULATOR ===== -->
+<div class="page active" id="page-calculator">
+  <div class="hero">
+    <h1>Nigeria CGPA Calculator</h1>
+    <p>Calculate by year and semester. See your GPA, CGPA, and degree classification instantly.</p>
+    <div class="hero-badges">
+      <span class="badge">✓ Year-by-Year Tracking</span>
+      <span class="badge">✓ 5.0 &amp; 4.0 Scale</span>
+      <span class="badge">✓ Free &amp; Private</span>
+    </div>
+  </div>
+
+  <div class="ad-space">[ Google AdSense – Banner Ad ]</div>
+
+  <div class="container">
+
+    <!-- GRADING SCALE TOGGLE -->
+    <div class="card" style="padding-bottom:14px;">
+      <div class="toggle-row" style="margin-bottom:0;">
+        <span class="toggle-label">Grading System:</span>
+        <div class="toggle-btn">
+          <button id="btn5" class="on" onclick="setScale(5)">5.0 Scale</button>
+          <button id="btn4" onclick="setScale(4)">4.0 Scale</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- YEAR / SEMESTER SELECTOR -->
+    <div class="card">
+      <h2>Select Year &amp; Semester</h2>
+      <div class="semester-nav">
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">School Year</label>
+          <select id="year-select" onchange="switchSemester()" style="width:150px;">
+            <option value="1">Year 1</option>
+            <option value="2">Year 2</option>
+            <option value="3">Year 3</option>
+            <option value="4">Year 4</option>
+            <option value="5">Year 5</option>
+            <option value="6">Year 6</option>
+            <option value="7">Year 7</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:0.78rem;font-weight:600;color:var(--text-muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Semester</label>
+          <div class="sem-tabs">
+            <button id="sem1-btn" class="on" onclick="setSemester(1)">1st Semester</button>
+            <button id="sem2-btn" onclick="setSemester(2)">2nd Semester</button>
+          </div>
+        </div>
+        <div class="sem-label" id="active-sem-label">Year 1 · 1st Semester</div>
+      </div>
+    </div>
+
+    <!-- COURSE INPUT -->
+    <div class="card">
+      <h2 id="course-card-title">Year 1 – 1st Semester Courses</h2>
+      <div style="overflow-x:auto;">
+        <table class="course-table">
+          <thead>
+            <tr>
+              <th>Course Title</th>
+              <th>Unit</th>
+              <th>Grade</th>
+              <th>Points</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="course-body"></tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-outline" onclick="addRow()">＋ Add Course</button>
+        <button class="btn btn-danger" onclick="resetCurrentSemester()">↺ Clear This Semester</button>
+      </div>
+    </div>
+
+    <!-- SEMESTER RESULT -->
+    <div class="card">
+      <h2 id="sem-result-title">This Semester's Result</h2>
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="label">Units</div>
+          <div class="value" id="r-units">0</div>
+        </div>
+        <div class="result-item">
+          <div class="label">Quality Pts</div>
+          <div class="value" id="r-points">0</div>
+        </div>
+        <div class="result-item">
+          <div class="label">GPA</div>
+          <div class="value" id="r-gpa">–</div>
+        </div>
+      </div>
+      <div class="class-box class-fail" id="class-display" style="margin-top:14px;">
+        Enter courses above to see result
+      </div>
+    </div>
+
+    <div class="ad-space">[ Google AdSense – In-content Ad ]</div>
+
+    <!-- CUMULATIVE SUMMARY -->
+    <div class="card">
+      <h2>📊 Cumulative CGPA Summary</h2>
+      <div id="summary-area">
+        <p style="color:var(--text-muted);font-size:0.88rem;">Enter courses in at least one semester to see your cumulative summary.</p>
+      </div>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-green" onclick="downloadPDF()">⬇ Download / Print</button>
+        <button class="btn btn-outline" onclick="shareResult()">🔗 Share Result</button>
+        <button class="btn btn-danger" onclick="resetAll()">🗑 Reset Everything</button>
+      </div>
+      <div class="note">💡 Your data is never sent anywhere. Everything stays in your browser only.</div>
+    </div>
+
+    <!-- GRADE SCALE REF -->
+    <div class="card">
+      <h2>Grading Scale Reference</h2>
+      <table class="class-table" id="scale-ref"></table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== PAGE: PLANNER ===== -->
+<div class="page" id="page-planner">
+  <div class="hero">
+    <h1>GPA Planner</h1>
+    <p>Find out exactly what GPA you need next semester to reach your target CGPA.</p>
+  </div>
+  <div class="ad-space">[ Google AdSense – Banner Ad ]</div>
+  <div class="container">
+    <div class="card">
+      <h2>What GPA Do I Need Next Semester?</h2>
+      <div class="planner-form">
+        <div class="form-group">
+          <label>Current CGPA</label>
+          <input type="number" id="p-cgpa" placeholder="e.g. 3.50" min="0" max="5" step="0.01">
+        </div>
+        <div class="form-group">
+          <label>Total Units Completed So Far</label>
+          <input type="number" id="p-units" placeholder="e.g. 60" min="0">
+        </div>
+        <div class="form-group">
+          <label>Units Registering Next Semester</label>
+          <input type="number" id="p-next" placeholder="e.g. 24" min="1">
+        </div>
+        <div class="form-group">
+          <label>Target CGPA</label>
+          <input type="number" id="p-target" placeholder="e.g. 4.50" min="0" max="5" step="0.01">
+        </div>
+        <button class="btn btn-primary" onclick="calcPlanner()" style="width:100%;justify-content:center;">Calculate Required GPA</button>
+      </div>
+      <div class="planner-result" id="planner-result">
+        <div class="big" id="p-answer"></div>
+        <p id="p-msg"></p>
+      </div>
+    </div>
+    <div class="card prose">
+      <h2>How Does This Work?</h2>
+      <p>The CGPA formula is: <strong>CGPA = Total Quality Points ÷ Total Credit Units</strong></p>
+      <p>We reverse-engineer it: knowing your existing quality points and your goal, we calculate what you must earn next semester.</p>
+      <div class="formula-box">Required GPA = [(Target CGPA × Total Units) − (Current CGPA × Completed Units)] ÷ Next Semester Units</div>
+      <p>If the required GPA is above the maximum, your target is impossible this semester — adjust it or plan over more semesters.</p>
+      <div class="note">💡 <button class="btn btn-outline" onclick="showPage('calculator')" style="padding:4px 10px;font-size:0.78rem;">Open Calculator</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: CLASSIFICATION ===== -->
+<div class="page" id="page-classification">
+  <div class="hero">
+    <h1>Nigerian Degree Classification</h1>
+    <p>Understand exactly what your CGPA means and what degree class you're on track for.</p>
+  </div>
+  <div class="container-wide">
+    <div class="card prose">
+      <h2>The Nigerian University Grading System (5.0 Scale)</h2>
+      <p>Nigerian universities accredited by the <strong>National Universities Commission (NUC)</strong> use a 5-point grading scale. Your CGPA at graduation determines your degree classification.</p>
+      <table class="class-table">
+        <thead><tr><th>CGPA Range</th><th>Degree Class</th><th>Also Known As</th></tr></thead>
+        <tbody>
+          <tr><td><strong>4.50 – 5.00</strong></td><td>🥇 First Class Honours</td><td>First Class</td></tr>
+          <tr><td><strong>3.50 – 4.49</strong></td><td>🥈 Second Class Upper</td><td>2.1</td></tr>
+          <tr><td><strong>2.40 – 3.49</strong></td><td>🥉 Second Class Lower</td><td>2.2</td></tr>
+          <tr><td><strong>1.50 – 2.39</strong></td><td>Third Class</td><td>3rd Class</td></tr>
+          <tr><td><strong>1.00 – 1.49</strong></td><td>Pass</td><td>Pass Degree</td></tr>
+          <tr><td><strong>Below 1.00</strong></td><td>Fail</td><td>–</td></tr>
+        </tbody>
+      </table>
+      <h2>What Each Classification Means</h2>
+      <div class="tip-grid">
+        <div class="tip-card"><h3>🥇 First Class Honours (4.50–5.00)</h3><p>The most prestigious classification. Required for many postgraduate scholarships, academic positions, and highly competitive careers. Less than 5% of graduates typically achieve this.</p></div>
+        <div class="tip-card green"><h3>🥈 Second Class Upper (3.50–4.49)</h3><p>Widely regarded as the most "employable" classification. Most Nigerian companies and graduate programs accept 2.1 as the minimum. An excellent result to aim for.</p></div>
+        <div class="tip-card yellow"><h3>🥉 Second Class Lower (2.40–3.49)</h3><p>A valid degree, but some employers set 2.1 as a cutoff. Can be supplemented with work experience, professional certifications, or a master's degree.</p></div>
+        <div class="tip-card"><h3>Third Class (1.50–2.39)</h3><p>A qualifying degree, but limits postgraduate program options. Focus on professional skills and certifications.</p></div>
+      </div>
+      <div class="ad-space">[ Google AdSense – In-content Ad ]</div>
+      <h2>Frequently Asked Questions</h2>
+      <div id="faq-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: HOW TO ===== -->
+<div class="page" id="page-howto">
+  <div class="hero">
+    <h1>How to Calculate CGPA in Nigeria</h1>
+    <p>A step-by-step guide to calculating your GPA and CGPA manually or with our tool.</p>
+  </div>
+  <div class="container">
+    <div class="card prose">
+      <h2>GPA vs CGPA: What's the Difference?</h2>
+      <p><strong>GPA</strong> is calculated for a single semester. <strong>CGPA</strong> is calculated across all semesters — it appears on your transcript and determines your degree classification.</p>
+      <h2>The Formula</h2>
+      <div class="formula-box">GPA = Σ(Grade Point × Credit Unit) ÷ Σ(Credit Units)</div>
+      <div class="formula-box">CGPA = Σ(All Quality Points, all semesters) ÷ Σ(All Credit Units, all semesters)</div>
+      <h2>Step-by-Step Calculation</h2>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h3>List each course, its unit, and your grade</h3><p>Example: MTH 201 (3 units, A), PHY 202 (4 units, B), CHM 203 (2 units, C)</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h3>Convert grades to grade points (5.0 scale)</h3><p>A = 5, B = 4, C = 3, D = 2, E = 1, F = 0</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Multiply each grade point by its unit</h3><p>MTH: 5×3=15 | PHY: 4×4=16 | CHM: 3×2=6</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Sum quality points and total units</h3><p>Total QP = 37 | Total Units = 9</p></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><h3>Divide: GPA = 37 ÷ 9 = 4.11 → 2nd Class Upper</h3><p>For CGPA, repeat across all semesters combined.</p></div></div>
+      <div class="ad-space">[ Google AdSense – In-content Ad ]</div>
+      <div class="note">💡 Skip the manual math — <button class="btn btn-outline" onclick="showPage('calculator')" style="padding:4px 10px;font-size:0.78rem;">Open Calculator</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: IMPROVE ===== -->
+<div class="page" id="page-improve">
+  <div class="hero">
+    <h1>How to Improve Your CGPA</h1>
+    <p>Practical, proven strategies to raise your GPA — from Second Class Lower to First Class territory.</p>
+  </div>
+  <div class="container-wide">
+    <div class="card prose">
+      <h2>Why CGPA Improvement Takes Strategy</h2>
+      <p>Your CGPA is a weighted average of every semester. Past poor performance is diluted by strong future results — but one bad semester is hard to erase. The earlier you start, the more each new semester counts.</p>
+      <h2>Core Strategies</h2>
+      <div class="tip-grid">
+        <div class="tip-card"><h3>📊 Know Your Numbers</h3><p>Use the <strong>GPA Planner</strong> to calculate exactly what GPA you need each semester. Don't guess — plan with math.</p></div>
+        <div class="tip-card green"><h3>📚 Prioritise High-Unit Courses</h3><p>A 4-unit course contributes more to your CGPA than a 1-unit one. Invest more study time where the payoff is bigger.</p></div>
+        <div class="tip-card yellow"><h3>🔁 Retake Low-Grade Courses</h3><p>If your school allows carryovers, repeating a D or E course and scoring A or B will significantly lift your CGPA. Check your school's policy.</p></div>
+        <div class="tip-card"><h3>📅 Avoid Course Overload</h3><p>It's often better to take fewer courses and excel than to register 30 units and perform poorly in all of them.</p></div>
+        <div class="tip-card green"><h3>⏰ Start Strong Each Semester</h3><p>CA marks often count 30–40% of your grade. Score in tests, assignments, and practicals from week one — don't wait for exams.</p></div>
+        <div class="tip-card yellow"><h3>🧠 Active Study Over Re-Reading</h3><p>Use past questions, teach back to yourself, and practice under timed conditions. Active recall consistently outperforms passive reading.</p></div>
+      </div>
+      <div class="ad-space">[ Google AdSense – In-content Ad ]</div>
+      <h2>Moving from 2.2 to 2.1 (or Higher)</h2>
+      <div class="step"><div class="step-num">1</div><div class="step-body"><h3>Calculate how many semesters you have left</h3><p>Use the GPA Planner to check if your target is achievable. The earlier you start, the more realistic it is.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><h3>Set a specific GPA target for each semester</h3><p>Don't just aim for "better" — aim for a specific number and plan your study load accordingly.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><h3>Identify weak courses and get ahead of them</h3><p>Get past questions. Form study groups. Address weaknesses before the exam hall.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><h3>Track progress every semester</h3><p>Return to this calculator after every result release. Stay data-driven and adjust your plan.</p></div></div>
+      <div class="note" style="flex-direction:column;gap:6px;">
+        <strong>🛠 Tools to help:</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+          <button class="btn btn-primary" onclick="showPage('calculator')" style="font-size:0.78rem;padding:7px 13px;">CGPA Calculator</button>
+          <button class="btn btn-green" onclick="showPage('planner')" style="font-size:0.78rem;padding:7px 13px;">GPA Planner</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="ad-space">[ Google AdSense – Footer Ad ]</div>
+    <div class="footer-links">
+      <button onclick="showModal('privacy')">Privacy Policy</button>
+      <button onclick="showModal('disclaimer')">Disclaimer</button>
+      <button onclick="showModal('contact')">Contact</button>
+      <button onclick="showPage('howto')">How It Works</button>
+      <button onclick="showPage('classification')">Degree Classes</button>
+    </div>
+    <p class="footer-copy">
+      © 2025 Nigeria CGPA Calculator · Created by <strong>Praise Boluwaji</strong><br>
+      All rights reserved. Free academic toolkit for Nigerian university students.<br>
+      This tool does not store any personal data. For informational purposes only.
+    </p>
+    <span class="copyright-badge">© Praise Boluwaji · mycgpacalc@gmail.com</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// © 2025 Praise Boluwaji. All rights reserved.
+// mycgpacalc@gmail.com
+// ============================================================
+
+// GRADING DATA
+let scale = 5;
+
+const GRADES_5 = { A:5, B:4, C:3, D:2, E:1, F:0 };
+const GRADES_4 = { A:4, 'B+':3.5, B:3, 'C+':2.5, C:2, D:1, F:0 };
+
+// NOTE: F = 0 for standard; E = 1 on 5.0 scale (lowest pass)
+const SCALE_REF_5 = [
+  ['A','70–100','5','Excellent'],
+  ['B','60–69','4','Very Good'],
+  ['C','50–59','3','Good'],
+  ['D','45–49','2','Fair'],
+  ['E','40–44','1','Pass (lowest)'],
+  ['F','0–39','0','Fail'],
+];
+const SCALE_REF_4 = [
+  ['A','70–100','4.0','Excellent'],
+  ['B+','65–69','3.5','Very Good'],
+  ['B','60–64','3.0','Good'],
+  ['C+','55–59','2.5','Average'],
+  ['C','50–54','2.0','Fair'],
+  ['D','45–49','1.0','Pass'],
+  ['F','0–44','0','Fail'],
+];
+
+const CLASSES = [
+  [4.50, 5.00, 'First Class Honours 🎓', 'class-first'],
+  [3.50, 4.49, 'Second Class Upper (2.1)', 'class-upper'],
+  [2.40, 3.49, 'Second Class Lower (2.2)', 'class-lower'],
+  [1.50, 2.39, 'Third Class', 'class-third'],
+  [1.00, 1.49, 'Pass', 'class-pass'],
+  [0,    0.99,  'Fail', 'class-fail'],
+];
+
+const FAQS = [
+  ['What is the passing CGPA in Nigerian universities?', 'Most Nigerian universities require a minimum CGPA of 1.00 to be awarded a degree. Below this, a student may not graduate without repeating courses or a full session.'],
+  ['Can I still get a First Class if I had a bad 100 level?', 'Yes, but it becomes harder the more units you have already completed with low grades. Use the GPA Planner to check if it is mathematically possible for your remaining semesters.'],
+  ['Does retaking a course remove the old grade?', 'This varies by institution. Some universities replace the old grade while others average both attempts. Always check your academic regulations.'],
+  ['Is the 5.0 scale the same across all Nigerian universities?', 'Most NUC-accredited universities use the 5.0 scale. A few institutions and programs use 4.0. Check your transcript header to confirm which scale your school uses.'],
+  ['What CGPA do I need for postgraduate admission?', 'Most Nigerian universities require at least a Second Class Lower (2.40 CGPA) for postgraduate admission. Some competitive programs require 2.1 (3.50) or higher.'],
+  ['How many credit units are in a typical Nigerian program?', 'Most undergraduate programs range from 120 to 180 credit units over 4–5 years, depending on the faculty and program.'],
+];
+
+// =============================================
+// SEMESTER DATA STORE
+// allData[year][sem] = { rows: [...] }
+// =============================================
+let allData = {};   // e.g. allData['1']['1'] = { rows:[{title,unit,grade},...] }
+let currentYear = '1';
+let currentSem  = '1';
+let rowId = 0;
+
+function semKey(y, s) { return `y${y}s${s}`; }
+
+function getOrCreateSem(y, s) {
+  if (!allData[y]) allData[y] = {};
+  if (!allData[y][s]) allData[y][s] = { rows: [] };
+  return allData[y][s];
+}
+
+// =============================================
+// NAVIGATION
+// =============================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// =============================================
+// DARK MODE
+// =============================================
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  document.querySelector('.dark-toggle').textContent =
+    document.body.classList.contains('dark') ? '☀️' : '🌙';
+}
+
+// =============================================
+// GRADING SCALE
+// =============================================
+function setScale(s) {
+  scale = s;
+  document.getElementById('btn5').classList.toggle('on', s === 5);
+  document.getElementById('btn4').classList.toggle('on', s === 4);
+  renderScaleRef();
+  renderTable();
+  calculate();
+}
+
+function getGrades() { return scale === 5 ? GRADES_5 : GRADES_4; }
+
+function gradeOptions(selected) {
+  return Object.entries(getGrades()).map(([g, v]) =>
+    `<option value="${g}" ${g === selected ? 'selected' : ''}>${g} = ${v} pt${v !== 1 ? 's' : ''}</option>`
+  ).join('');
+}
+
+function renderScaleRef() {
+  const ref = scale === 5 ? SCALE_REF_5 : SCALE_REF_4;
+  document.getElementById('scale-ref').innerHTML =
+    '<tr><th>Grade</th><th>Score (%)</th><th>Points</th><th>Meaning</th></tr>' +
+    ref.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+}
+
+// =============================================
+// YEAR / SEMESTER SWITCHER
+// =============================================
+function switchSemester() {
+  currentYear = document.getElementById('year-select').value;
+  renderTable();
+  calculate();
+  updateSemLabel();
+}
+
+function setSemester(s) {
+  currentSem = String(s);
+  document.getElementById('sem1-btn').classList.toggle('on', s === 1);
+  document.getElementById('sem2-btn').classList.toggle('on', s === 2);
+  renderTable();
+  calculate();
+  updateSemLabel();
+}
+
+function updateSemLabel() {
+  const semName = currentSem === '1' ? '1st Semester' : '2nd Semester';
+  document.getElementById('active-sem-label').textContent = `Year ${currentYear} · ${semName}`;
+  document.getElementById('course-card-title').textContent = `Year ${currentYear} – ${semName} Courses`;
+  document.getElementById('sem-result-title').textContent = `Year ${currentYear} ${semName} Result`;
+}
+
+// =============================================
+// TABLE RENDER
+// =============================================
+function renderTable() {
+  const tbody = document.getElementById('course-body');
+  tbody.innerHTML = '';
+  const sem = getOrCreateSem(currentYear, currentSem);
+  if (sem.rows.length === 0) {
+    // Add 3 empty rows by default
+    sem.rows = [
+      { title: '', unit: '', grade: 'A' },
+      { title: '', unit: '', grade: 'B' },
+      { title: '', unit: '', grade: 'C' },
+    ];
+  }
+  sem.rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.id = `tr-${i}`;
+    tr.innerHTML = `
+      <td><input type="text" placeholder="Course name (optional)" value="${r.title}" oninput="updateRow(${i},'title',this.value)"></td>
+      <td><input type="number" min="1" max="6" value="${r.unit}" placeholder="0" style="width:58px" oninput="updateRow(${i},'unit',this.value)"></td>
+      <td><select onchange="updateRow(${i},'grade',this.value)">${gradeOptions(r.grade)}</select></td>
+      <td id="pts-${i}" style="font-weight:700;color:var(--blue);text-align:center;min-width:36px;">–</td>
+      <td><button class="btn btn-danger" style="padding:4px 8px;font-size:0.78rem;" onclick="removeRow(${i})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  calculate();
+}
+
+function updateRow(i, field, val) {
+  const sem = getOrCreateSem(currentYear, currentSem);
+  if (!sem.rows[i]) return;
+  sem.rows[i][field] = val;
+  calculate();
+}
+
+function addRow() {
+  const sem = getOrCreateSem(currentYear, currentSem);
+  sem.rows.push({ title: '', unit: '', grade: 'A' });
+  renderTable();
+}
+
+function removeRow(i) {
+  const sem = getOrCreateSem(currentYear, currentSem);
+  sem.rows.splice(i, 1);
+  renderTable();
+}
+
+function resetCurrentSemester() {
+  if (!confirm(`Clear all courses for Year ${currentYear} – Semester ${currentSem}?`)) return;
+  allData[currentYear] = allData[currentYear] || {};
+  allData[currentYear][currentSem] = { rows: [] };
+  renderTable();
+}
+
+function resetAll() {
+  if (!confirm('Reset ALL data for all years and semesters? This cannot be undone.')) return;
+  allData = {};
+  renderTable();
+  renderSummary();
+}
+
+// =============================================
+// CALCULATE (current semester)
+// =============================================
+function calculate() {
+  const sem = getOrCreateSem(currentYear, currentSem);
+  const grades = getGrades();
+  let totalUnits = 0, totalPoints = 0;
+
+  sem.rows.forEach((r, i) => {
+    const unit = parseFloat(r.unit) || 0;
+    const gp   = grades[r.grade] !== undefined ? grades[r.grade] : 0;
+    const pts  = unit * gp;
+    totalUnits  += unit;
+    totalPoints += pts;
+    const pEl = document.getElementById('pts-' + i);
+    if (pEl) pEl.textContent = unit > 0 ? pts.toFixed(1) : '–';
+  });
+
+  const gpa = totalUnits > 0 ? totalPoints / totalUnits : 0;
+  document.getElementById('r-units').textContent  = totalUnits || '–';
+  document.getElementById('r-points').textContent = totalUnits > 0 ? totalPoints.toFixed(1) : '–';
+  document.getElementById('r-gpa').textContent    = totalUnits > 0 ? gpa.toFixed(2) : '–';
+
+  const box = document.getElementById('class-display');
+  if (totalUnits === 0) {
+    box.className = 'class-box class-fail';
+    box.textContent = 'Enter courses above to see result';
+  } else {
+    const cls = getClass(gpa);
+    box.className = 'class-box ' + cls[3];
+    box.textContent = cls[2] + '  ·  GPA: ' + gpa.toFixed(2);
+  }
+
+  renderSummary();
+}
+
+function getClass(gpa) {
+  for (const c of CLASSES) { if (gpa >= c[0]) return c; }
+  return CLASSES[CLASSES.length - 1];
+}
+
+// =============================================
+// CUMULATIVE SUMMARY
+// =============================================
+function renderSummary() {
+  let grandUnits = 0, grandPoints = 0;
+  let hasAny = false;
+  const yearKeys = [];
+
+  // Collect all years that have data
+  for (let y = 1; y <= 7; y++) {
+    const yd = allData[String(y)];
+    if (!yd) continue;
+    let yearUnits = 0, yearPoints = 0;
+    let yearHas = false;
+    const sems = [];
+    for (let s = 1; s <= 2; s++) {
+      const sd = yd[String(s)];
+      if (!sd) continue;
+      let su = 0, sp = 0;
+      const grades = getGrades();
+      sd.rows.forEach(r => {
+        const u = parseFloat(r.unit) || 0;
+        const gp = grades[r.grade] !== undefined ? grades[r.grade] : 0;
+        su += u; sp += u * gp;
+      });
+      if (su > 0) {
+        yearHas = true; hasAny = true;
+        yearUnits += su; yearPoints += sp;
+        grandUnits += su; grandPoints += sp;
+        sems.push({ s, u: su, p: sp, gpa: sp / su });
+      }
+    }
+    if (yearHas) yearKeys.push({ y, yearUnits, yearPoints, sems });
+  }
+
+  const area = document.getElementById('summary-area');
+  if (!hasAny) {
+    area.innerHTML = '<p style="color:var(--text-muted);font-size:0.88rem;">Enter courses in at least one semester to see your cumulative summary.</p>';
+    return;
+  }
+
+  const cgpa = grandUnits > 0 ? grandPoints / grandUnits : 0;
+  const cls = getClass(cgpa);
+  let html = '';
+
+  // Overall CGPA box
+  html += `
+    <div style="text-align:center;margin-bottom:16px;">
+      <div style="font-size:0.72rem;text-transform:uppercase;font-weight:700;letter-spacing:0.06em;color:var(--text-muted);margin-bottom:4px;">Overall CGPA</div>
+      <div style="font-family:'Poppins',sans-serif;font-size:2.8rem;font-weight:800;color:var(--blue);">${cgpa.toFixed(2)}</div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">${grandUnits} total units · ${grandPoints.toFixed(1)} quality points</div>
+    </div>
+    <div class="class-box ${cls[3]}" style="margin-bottom:18px;">${cls[2]}</div>
+  `;
+
+  // Per-year breakdown
+  yearKeys.forEach(({ y, yearUnits, yearPoints, sems }) => {
+    const yearGPA = yearUnits > 0 ? yearPoints / yearUnits : 0;
+    html += `<div class="summary-section"><h3>Year ${y}</h3><div class="sem-summary-grid">`;
+    sems.forEach(({ s, u, p, gpa }) => {
+      const semName = s === 1 ? '1st Semester' : '2nd Semester';
+      const isCurrent = String(y) === currentYear && String(s) === currentSem;
+      html += `
+        <div class="sem-card ${isCurrent ? 'highlight' : ''}">
+          <div class="sc-label">${semName}</div>
+          <div class="sc-val">${gpa.toFixed(2)}</div>
+          <div class="sc-sub">${u} units · ${p.toFixed(1)} pts · ${getClass(gpa)[2].split(' (')[0]}</div>
+        </div>
+      `;
+    });
+    html += `
+      <div class="sem-card" style="border-color:var(--blue);background:var(--blue-light);">
+        <div class="sc-label" style="color:var(--blue);">Year ${y} Total</div>
+        <div class="sc-val">${yearGPA.toFixed(2)}</div>
+        <div class="sc-sub" style="color:var(--blue);">${yearUnits} units · ${yearPoints.toFixed(1)} pts</div>
+      </div>
+    `;
+    html += `</div></div>`;
+  });
+
+  area.innerHTML = html;
+}
+
+// =============================================
+// PLANNER
+// =============================================
+function calcPlanner() {
+  const cgpa   = parseFloat(document.getElementById('p-cgpa').value);
+  const done   = parseFloat(document.getElementById('p-units').value);
+  const next   = parseFloat(document.getElementById('p-next').value);
+  const target = parseFloat(document.getElementById('p-target').value);
+  const res = document.getElementById('planner-result');
+  const ans = document.getElementById('p-answer');
+  const msg = document.getElementById('p-msg');
+
+  if ([cgpa, done, next, target].some(isNaN) || next <= 0) {
+    res.className = 'planner-result show warn';
+    ans.textContent = '⚠';
+    msg.textContent = 'Please fill in all four fields correctly.';
+    return;
+  }
+
+  const maxGPA = scale;
+  const needed = ((target * (done + next)) - (cgpa * done)) / next;
+
+  res.classList.add('show');
+  if (needed > maxGPA) {
+    res.className = 'planner-result show warn';
+    ans.textContent = 'Not Possible';
+    msg.textContent = `You would need ${needed.toFixed(2)}, above the ${maxGPA}.0 max. Lower your target or plan over more semesters.`;
+  } else if (needed < 0) {
+    res.className = 'planner-result show ok';
+    ans.textContent = 'Already Achieved!';
+    msg.textContent = `Your current CGPA of ${cgpa} already meets or exceeds your target of ${target}. Keep it up!`;
+  } else {
+    res.className = 'planner-result show ok';
+    ans.textContent = needed.toFixed(2) + ' GPA';
+    msg.textContent = `You need at least ${needed.toFixed(2)} / ${maxGPA}.0 next semester to reach CGPA ${target}. That puts you in ${getClass(needed)[2]} territory.`;
+  }
+}
+
+// =============================================
+// FAQ
+// =============================================
+function renderFAQ() {
+  document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f[0]}</span>
+        <span id="faq-icon-${i}" style="font-size:1.1rem;flex-shrink:0;">＋</span>
+      </div>
+      <div class="faq-a" id="faq-a-${i}">${f[1]}</div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(i) {
+  const a    = document.getElementById('faq-a-' + i);
+  const icon = document.getElementById('faq-icon-' + i);
+  a.classList.toggle('open');
+  icon.textContent = a.classList.contains('open') ? '－' : '＋';
+}
+
+// =============================================
+// MODALS
+// =============================================
+const MODAL_CONTENT = {
+  privacy: `<h2>Privacy Policy</h2>
+    <p>This website does not collect, store, or transmit any personal data. All calculations are performed entirely within your browser. No data is sent to any server.</p>
+    <p>This site may display Google AdSense advertisements. Google may use cookies to serve relevant ads. You can opt out at <a href="https://adssettings.google.com" target="_blank" style="color:var(--blue)">adssettings.google.com</a>.</p>
+    <p>© 2025 Praise Boluwaji. Last updated: 2025.</p>`,
+  disclaimer: `<h2>Disclaimer</h2>
+    <p>This calculator is provided for informational and planning purposes only. Results are estimates based on standard Nigerian university grading practices (NUC 5.0 scale).</p>
+    <p>Individual universities may have different grade boundaries or CGPA policies. Always verify your results with your academic department.</p>
+    <p>This tool is not affiliated with any Nigerian university or the NUC.</p>
+    <p>© 2025 Praise Boluwaji. All rights reserved.</p>`,
+  contact: `<h2>Contact</h2>
+    <p>For feedback, corrections, or feature requests, reach out via:</p>
+    <p><strong>📧 mycgpacalc@gmail.com</strong></p>
+    <p>Created and maintained by <strong>Praise Boluwaji</strong>.</p>
+    <p>We typically respond within 48 hours. For urgent academic matters, contact your institution's academic affairs office directly.</p>`,
+};
+
+function showModal(key) {
+  document.getElementById('modal-content').innerHTML = MODAL_CONTENT[key] || '';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+// =============================================
+// SHARE / DOWNLOAD
+// =============================================
+function shareResult() {
+  const cgpaEl = document.getElementById('summary-area');
+  const cgpaText = cgpaEl ? cgpaEl.innerText.split('\n')[0] : '';
+  const text = `My CGPA Result | Calculated with Nigeria CGPA Calculator by Praise Boluwaji | mycgpacalc@gmail.com`;
+  if (navigator.share) {
+    navigator.share({ title: 'My CGPA Result', text });
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    alert('Result link copied to clipboard!');
+  }
+}
+
+function downloadPDF() {
+  window.print();
+}
+
+// =============================================
+// INIT
+// =============================================
+window.onload = function () {
+  renderScaleRef();
+  renderFAQ();
+  updateSemLabel();
+  renderTable();
+};
+</script>
+</body>
+</html>
